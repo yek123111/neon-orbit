@@ -1,0 +1,18 @@
+NEON ORBIT — iPhone 15
+
+DOSYALAR
+- index.html: Oyun
+- manifest.webmanifest + icon.svg: Ana ekrana ekleme bilgileri
+- sw.js: Basit çevrimdışı önbellek
+
+iPHONE'DA AÇMA
+1) Dosyaları HTTPS destekleyen bir statik site barındırıcısına yüklemek gerekir.
+2) iPhone Safari'de oluşan site adresini aç.
+3) Paylaş > Ana Ekrana Ekle. Böylece uygulama gibi tam ekrana yakın açılır.
+4) Yayında iPhone ekranını TikTok LIVE'a yansıt.
+
+ÖNEMLİ CANLI YAYIN SINIRI
+TikTok'un herkese açık resmi LIVE yorum/hediye akışı web sayfalarına doğrudan verilmez. Bu oyun demo modunda kendi başına çalışır. Gerçek yorum/hediyeler için ayrı bir sunucu/relay gerekir; iPhone Safari tek başına TikTok yayın olaylarını okuyamaz. Bu dosya relay arayüzünü destekler: URL'ye ?relay=wss://SUNUCU-ADRESI eklenirse uyumlu JSON WebSocket olaylarını alır. Henüz sana ait bir relay adresi kurulmuş değildir; bu yüzden gerçek TikTok bağlantısı hazırmış gibi gösterilmez.
+
+TEST
+Ekranın altındaki TEST ETKİNLİĞİ düğmesi örnek yorum/hediye olayları üretir. Yayında gerçek olay gibi görünmesini istemiyorsan test düğmesini kullanma.

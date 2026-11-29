@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#08091b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="NEON ORBIT">
+<link rel="manifest" href="manifest.webmanifest">
+<title>NEON ORBIT — Live Game</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+:root{--cyan:#70f5ff;--pink:#ff69c9;--violet:#a88cff;--gold:#ffe29a}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#08091b;color:#fff;font-family:'Space Grotesk',sans-serif;overscroll-behavior:none}
+body{background:radial-gradient(ellipse at 50% 42%,#25205b 0%,#10132e 44%,#070816 100%)}
+#app{height:100dvh;min-height:100svh;width:100%;max-width:650px;margin:auto;padding:env(safe-area-inset-top) 12px env(safe-area-inset-bottom);display:flex;flex-direction:column;gap:9px}
+header{height:44px;flex:none;display:flex;align-items:center;justify-content:space-between}
+.logo{font:800 17px Orbitron,sans-serif;letter-spacing:1.8px;background:linear-gradient(90deg,var(--cyan),#fff,var(--pink));color:transparent;background-clip:text}
+.live{border:1px solid #ff69c955;background:#ff69c914;border-radius:30px;padding:6px 10px;font-size:9px;letter-spacing:1.4px;font-weight:700;display:flex;align-items:center;gap:7px}
+.live i{width:7px;height:7px;border-radius:50%;background:#ff609c;box-shadow:0 0 10px #ff609c;animation:blink 1.2s infinite}
+@keyframes blink{50%{opacity:.3}}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;flex:none}
+.stat{border:1px solid #a995ff24;background:#11142fbb;border-radius:13px;padding:8px 9px;min-width:0;backdrop-filter:blur(10px)}
+.stat small{display:block;color:#aaa8d0;font-size:9px;letter-spacing:1px;text-transform:uppercase}
+.stat b{display:block;font:700 clamp(14px,4vw,19px) Orbitron,sans-serif;margin-top:4px;white-space:nowrap}
+.arena{position:relative;flex:1;min-height:250px;border-radius:23px;border:1px solid #a995ff35;overflow:hidden;background:radial-gradient(ellipse at 50% 54%,#36286a55,transparent 58%),linear-gradient(160deg,#171a40d9,#080a20f2);box-shadow:inset 0 0 65px #8d72ff0d,0 18px 60px #0006}
+#fx{position:absolute;inset:0;width:100%;height:100%}
+.arenaTop{position:absolute;top:13px;left:13px;right:13px;display:flex;justify-content:space-between;align-items:center;pointer-events:none}
+.chip{font-size:9px;letter-spacing:1px;color:#e2ddff;border:1px solid #b9a9ff2b;background:#0b0d29a8;padding:7px 9px;border-radius:30px;backdrop-filter:blur(8px)}
+#round{color:var(--cyan)}
+.creatureName{position:absolute;top:17%;width:100%;text-align:center;font:700 17px Orbitron,sans-serif;letter-spacing:3px;text-shadow:0 0 17px #a78bfa}
+.subtitle{position:absolute;top:23%;width:100%;text-align:center;color:#aaa5d3;font-size:9px;letter-spacing:1.5px}
+.mission{position:absolute;top:31%;left:0;right:0;text-align:center;color:#d7d1ff;font-size:10px;letter-spacing:.5px}
+.energy{position:absolute;bottom:14px;left:7%;right:7%;padding:10px 11px;border-radius:14px;background:#080a22c9;border:1px solid #a995ff30;backdrop-filter:blur(9px)}
+.energyLabel{display:flex;justify-content:space-between;color:#c9c3ec;font-size:9px;letter-spacing:1.2px;margin-bottom:7px}
+.track{height:8px;border-radius:20px;background:#29264b;overflow:hidden}
+#bar{height:100%;width:0%;border-radius:20px;background:linear-gradient(90deg,var(--cyan),var(--violet),var(--pink));box-shadow:0 0 14px #a78bfa;transition:width .35s}
+.bottom{display:grid;grid-template-columns:1.1fr .9fr;gap:8px;flex:none;height:125px;min-height:110px}
+.panel{min-width:0;border:1px solid #a995ff24;background:#11142fbd;border-radius:15px;padding:9px 10px;overflow:hidden;backdrop-filter:blur(10px)}
+.panelHead{display:flex;justify-content:space-between;color:#aaa6ce;font-size:8px;letter-spacing:1.1px;margin-bottom:8px}
+#feed,#leaders{display:flex;flex-direction:column;gap:6px;overflow:hidden}
+.feedline,.leader{font-size:10px;color:#e7e2ff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.feedline strong{color:var(--cyan)}
+.leader{display:flex;justify-content:space-between;gap:5px}
+.leader span{overflow:hidden;text-overflow:ellipsis}
+.leader b{font:600 9px Orbitron;color:var(--gold)}
+footer{height:24px;flex:none;display:flex;align-items:center;justify-content:space-between;color:#8581aa;font-size:8px;letter-spacing:.6px}
+#state{display:flex;align-items:center;gap:6px}
+#state i{width:6px;height:6px;border-radius:50%;background:#e8b55c}
+#demo{font:600 8px 'Space Grotesk';letter-spacing:.6px;color:#dffcff;border:1px solid #70f5ff55;background:#70f5ff13;border-radius:8px;padding:6px 8px}
+#toast{position:absolute;top:45%;left:50%;transform:translate(-50%,-50%);z-index:5;padding:11px 16px;background:#090b25ed;border:1px solid #70f5ff88;border-radius:13px;font-weight:700;font-size:12px;white-space:nowrap;opacity:0;transition:opacity .2s;pointer-events:none;box-shadow:0 0 30px #70f5ff2b}
+#toast.on{opacity:1}
+@media(max-height:680px){#app{gap:6px;padding-left:8px;padding-right:8px}header{height:35px}.bottom{height:105px}.arena{min-height:190px}.stat{padding:6px 8px}}
+@media(orientation:landscape){#app{max-width:900px}.arena{min-height:130px}.bottom{height:90px}.creatureName{top:13%}.subtitle{top:22%}}
+</style>
+</head>
+<body>
+<div id="app">
+<header><div class="logo">NEON ORBIT</div><div class="live"><i></i> LIVE ARENA</div></header>
+<section class="stats">
+<div class="stat"><small>KOZMİK PUAN</small><b id="score">0000</b></div>
+<div class="stat"><small>EVRİM</small><b id="level">01 / 05</b></div>
+<div class="stat"><small>OYUNCULAR</small><b id="players">000</b></div>
+</section>
+<main class="arena">
+<canvas id="fx"></canvas>
+<div class="arenaTop"><span class="chip">✦ GALAKSİ ÇEKİRDEĞİ</span><span class="chip" id="round">SİSTEM AKTİF</span></div>
+<div class="creatureName" id="name">NOVA</div><div class="subtitle" id="subtitle">BİR YILDIZ DOĞUYOR</div>
+<div class="mission" id="mission">Yorumlar enerjini yükseltir • Hediyeler evrimi hızlandırır</div>
+<div id="toast"></div>
+<div class="energy"><div class="energyLabel"><span>EVRİM ENERJİSİ</span><b id="pct">0%</b></div><div class="track"><div id="bar"></div></div></div>
+</main>
+<section class="bottom">
+<div class="panel"><div class="panelHead"><span>✧ CANLI AKIŞ</span><span>SON OLAYLAR</span></div><div id="feed"><div class="feedline">Galaksi hazır. İzleyiciler bekleniyor…</div></div></div>
+<div class="panel"><div class="panelHead"><span>♛ GALAKSİ LİDERLERİ</span><span>TOP 3</span></div><div id="leaders"><div class="leader"><span>Henüz oyuncu yok</span><b>—</b></div></div></div>
+</section>
+<footer><div id="state"><i></i><span>DEMO • CANLI KÖPRÜ BEKLENİYOR</span></div><button id="demo">TEST ETKİNLİĞİ</button></footer>
+</div>
+<script>
+(()=> {
+const $=id=>document.getElementById(id),c=$('fx'),ctx=c.getContext('2d');
+let w=0,h=0,dpr=1,t=0,energy=0,score=0,level=1,users=new Set(),rank={},stars=[],bits=[],toastTimer;
+const names=['NOVA','LYRA','AURORA','NEBULA','CELESTIA'],subs=['BİR YILDIZ DOĞUYOR','IŞIK GÜCÜ UYANDI','RENKLERİN GÜCÜ AÇILDI','GALAKTİK FORM AKTİF','EVRENİN KALBİ SENDE'];
+function resize(){let r=c.getBoundingClientRect();w=r.width;h=r.height;dpr=Math.min(devicePixelRatio||1,2);c.width=w*dpr;c.height=h*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);stars=Array.from({length:110},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*1.4+.3,a:Math.random()*.7+.2,s:Math.random()*.28+.08}))}
+addEventListener('resize',resize);resize();
+function ui(){$('score').textContent=String(score).padStart(4,'0');$('level').textContent=String(level).padStart(2,'0')+' / 05';$('players').textContent=String(users.size).padStart(3,'0');$('bar').style.width=energy+'%';$('pct').textContent=Math.floor(energy)+'%';$('name').textContent=names[level-1];$('subtitle').textContent=subs[level-1];$('round').textContent=level===5?'EFSANEVİ FORM':'SEVİYE '+level}
+function feed(n,m){let d=document.createElement('div');d.className='feedline';let b=document.createElement('strong');b.textContent=n;d.append(b,document.createTextNode(' '+m));$('feed').prepend(d);while($('feed').children.length>4)$('feed').lastChild.remove()}
+function leaders(){let a=Object.entries(rank).sort((x,y)=>y[1]-x[1]).slice(0,3);$('leaders').replaceChildren();if(!a.length){$('leaders').innerHTML='<div class="leader"><span>Henüz oyuncu yok</span><b>—</b></div>';return}a.forEach(([n,v],i)=>{let d=document.createElement('div');d.className='leader';let s=document.createElement('span');s.textContent=['🥇','🥈','🥉'][i]+' '+n;let b=document.createElement('b');b.textContent=v+' ✦';d.append(s,b);$('leaders').append(d)})}
+function burst(x,y,color,count=26){for(let i=0;i<count;i++){let a=Math.random()*Math.PI*2,s=Math.random()*3.3+1;bits.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:55+Math.random()*30,max:85,r:Math.random()*2.8+1,col:color})}}
+function toast(s){$('toast').textContent=s;$('toast').classList.add('on');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('on'),1900)}
+function act(user,points,message){let n=(user||'Misafir').slice(0,20);users.add(n);rank[n]=(rank[n]||0)+points;score+=points*10;energy+=points;burst(w/2,h*.52,points>15?'#ff69c9':'#70f5ff',Math.min(85,14+points*2));feed(n,message);if(energy>=100){energy-=100;if(level<5){level++;score+=500;toast('✦ '+n+' EVRİMİ AÇTI!');feed('SİSTEM',names[level-1]+' formuna dönüştü!');burst(w/2,h*.5,'#ffe29a',100)}else{score+=300;toast('✧ KOZMİK BONUS!')}}ui();leaders()}
+function chat(n,msg){let m=(msg||'').toLocaleLowerCase('tr-TR');if(!m.trim())return;if(m.includes('besle')||m.includes('yem'))act(n,4,'çekirdeği besledi 🍓');else if(m.includes('dans'))act(n,3,'dans enerjisi gönderdi 💫');else if(m.includes('ışık')||m.includes('isik'))act(n,5,'ışık gücü gönderdi ✨');else if(m.includes('kalp'))act(n,3,'sevgi gönderdi 💜');else act(n,1,'galaksiye katıldı 💬')}
+function gift(n,gift,diamonds=1,count=1){let v=Math.max(1,Math.min(100,Number(diamonds)||1))*Math.max(1,Number(count)||1);act(n,Math.max(10,Math.min(70,Math.round(v*2))),(gift||'Hediye')+' gönderdi 🎁');toast('🎁 '+n+' • '+(gift||'HEDİYE'))}
+$('demo').onclick=()=>{let ns=['Luna','MaviKedi','NovaFan','PixelKral','Uzayli'];let n=ns[Math.random()*ns.length|0];if(Math.random()<.55)chat(n,['besle','dans','ışık','kalp','selam'][Math.random()*5|0]);else gift(n,['Gül','Kalp','Yıldız','Kozmik Hediye'][Math.random()*4|0],Math.random()<.2?15:1,1)};
+// Event bridge: accepts events from a compatible secure relay. A web page cannot read TikTok LIVE chat directly.
+function onEvent(e){let d=e.data||{},u=d.user||{},n=u.nickname||u.uniqueId||d.nickname||'İzleyici';if(e.event==='chat'||e.type==='comment')chat(n,d.comment||d.text||d.commentText||'');if(e.event==='gift'||e.type==='gift')gift(n,d.giftName||d.gift_name,d.diamondCount||d.diamond_count,d.repeatCount||d.repeat_count);if(e.event==='follow'||e.type==='follow')act(n,5,'takip etti 💜');if(e.event==='like'||e.type==='like')act(n,2,'beğeni gönderdi ♥');if(e.event==='share'||e.type==='share')act(n,8,'yayını paylaştı ↗')}
+window.neonOrbitEvent=onEvent;
+let socket=null;let relay=new URLSearchParams(location.search).get('relay');
+if(relay){try{socket=new WebSocket(relay);socket.onopen=()=>{$('state').querySelector('i').style.background='#6df5a4';$('state').querySelector('span').textContent='CANLI KÖPRÜ BAĞLANDI'};socket.onclose=()=>{$('state').querySelector('i').style.background='#e8b55c';$('state').querySelector('span').textContent='KÖPRÜ BAĞLANTISI KESİLDİ'};socket.onmessage=e=>{try{onEvent(JSON.parse(e.data))}catch(_){}}}catch(_){}}
+function draw(){requestAnimationFrame(draw);t+=.016;ctx.clearRect(0,0,w,h);stars.forEach(s=>{s.y+=s.s;if(s.y>h)s.y=0;ctx.globalAlpha=s.a*(.65+.35*Math.sin(t*2+s.x));ctx.fillStyle='#e4e0ff';ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,7);ctx.fill()});ctx.globalAlpha=1;
+let x=w/2,y=h*.53,bob=Math.sin(t*2.1)*6,r=Math.min(w,h)*.115;
+for(let i=0;i<3;i++){ctx.save();ctx.translate(x,y);ctx.rotate(t*(i%2?-.16:.13)+i);ctx.strokeStyle=['#70f5ff35','#ff69c92b','#a88cff35'][i];ctx.lineWidth=1.2;ctx.beginPath();ctx.ellipse(0,0,r*2.05+i*11,r*1.15+i*9,0,0,7);ctx.stroke();ctx.restore()}
+let aura=ctx.createRadialGradient(x,y,5,x,y,r*2.5);aura.addColorStop(0,'#a88cff44');aura.addColorStop(1,'#a88cff00');ctx.fillStyle=aura;ctx.fillRect(0,0,w,h);
+ctx.save();ctx.translate(x,y+bob);ctx.rotate(Math.sin(t)*.04);
+let g=ctx.createLinearGradient(-r,-r,r,r);g.addColorStop(0,level>2?'#ffe29a':'#8dfaff');g.addColorStop(.52,level>3?'#ff83d1':'#a18cff');g.addColorStop(1,'#ff8dcc');ctx.fillStyle=g;ctx.shadowColor='#a88cff';ctx.shadowBlur=34;ctx.beginPath();ctx.ellipse(0,0,r*.92,r,0,0,7);ctx.fill();ctx.shadowBlur=0;
+ctx.fillStyle='#a18cff';ctx.beginPath();ctx.moveTo(-r*.55,-r*.6);ctx.quadraticCurveTo(-r*.85,-r*1.5,-r*.1,-r*.9);ctx.quadraticCurveTo(-r*.3,-r*.6,-r*.55,-r*.6);ctx.fill();ctx.beginPath();ctx.moveTo(r*.55,-r*.6);ctx.quadraticCurveTo(r*.85,-r*1.5,r*.1,-r*.9);ctx.quadraticCurveTo(r*.3,-r*.6,r*.55,-r*.6);ctx.fill();
+ctx.fillStyle='#171633';let blink=Math.sin(t*1.7)>0.986?.1:1;ctx.beginPath();ctx.ellipse(-r*.29,-r*.05,r*.075,r*.12*blink,0,0,7);ctx.ellipse(r*.29,-r*.05,r*.075,r*.12*blink,0,0,7);ctx.fill();ctx.strokeStyle='#673f83';ctx.lineWidth=2;ctx.beginPath();ctx.arc(0,r*.18,r*.13,.15,Math.PI-.15);ctx.stroke();ctx.fillStyle='#ff83c8aa';ctx.beginPath();ctx.arc(-r*.49,r*.16,r*.1,0,7);ctx.arc(r*.49,r*.16,r*.1,0,7);ctx.fill();ctx.font=`${r*.28}px sans-serif`;ctx.textAlign='center';ctx.fillStyle='#fff4c4';ctx.fillText('✦',0,-r*.42);ctx.restore();
+for(let i=0;i<8;i++){let a=t*.48+i*Math.PI/4,xx=x+Math.cos(a)*r*1.7,yy=y+bob+Math.sin(a)*r*1.2;ctx.fillStyle=i%2?'#ff9bdc':'#8ffaff';ctx.shadowColor=ctx.fillStyle;ctx.shadowBlur=11;ctx.beginPath();ctx.arc(xx,yy,2+i%2,0,7);ctx.fill()}ctx.shadowBlur=0;
+bits=bits.filter(p=>p.l>0);bits.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vx*=.98;p.vy*=.98;p.l--;ctx.globalAlpha=p.l/p.max;ctx.fillStyle=p.col;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,7);ctx.fill()});ctx.globalAlpha=1}
+draw();ui();setInterval(()=>{if(energy<100){energy=Math.min(100,energy+.12);ui()}},1000);
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+})();
+</script>
+</body></html>

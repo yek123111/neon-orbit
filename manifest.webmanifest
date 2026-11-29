@@ -1,0 +1,17 @@
+{
+  "name": "NEON ORBIT Live Game",
+  "short_name": "NEON ORBIT",
+  "start_url": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#08091b",
+  "theme_color": "#08091b",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
